@@ -1,0 +1,51 @@
+const $ = (id) => document.getElementById(id);
+const q = (selector) => Array.from(document.querySelectorAll(selector));
+
+export const dom = {
+  fileInput: $("fileInput"),
+  uploadZone: $("uploadZone"),
+  detectButton: $("detectButton"),
+  downloadZipButton: $("downloadZipButton"),
+  sourceCanvas: $("sourceCanvas"),
+  statusMessage: $("statusMessage"),
+  resultsGrid: $("resultsGrid"),
+  resultsSummary: $("resultsSummary"),
+  geminiApiKeyInput: $("geminiApiKey"),
+  geminiModelInput: $("geminiModel"),
+  selectAllSpritesButton: $("selectAllSpritesButton"),
+  keepOnlySelectedButton: $("keepOnlySelectedButton"),
+  restoreSpritesButton: $("restoreSpritesButton"),
+  toleranceInput: $("tolerance"),
+  alphaThresholdInput: $("alphaThreshold"),
+  minSizeInput: $("minSize"),
+  paddingInput: $("padding"),
+  transparentOnlyInput: $("transparentOnly"),
+  builderInput: $("builderInput"),
+  builderUploadZone: $("builderUploadZone"),
+  builderColumnsInput: $("builderColumns"),
+  builderGapInput: $("builderGap"),
+  builderPaddingInput: $("builderPadding"),
+  buildSheetButton: $("buildSheetButton"),
+  downloadSheetButton: $("downloadSheetButton"),
+  downloadSheetJsonButton: $("downloadSheetJsonButton"),
+  builderCanvas: $("builderCanvas"),
+  builderStatusMessage: $("builderStatusMessage"),
+  builderResultsGrid: $("builderResultsGrid"),
+  builderSummary: $("builderSummary"),
+  splitterPanel: $("splitterPanel"),
+  builderPanel: $("builderPanel"),
+  tabButtons: q(".tab-button"),
+  detectionModeInputs: q('input[name="detectionMode"]'),
+  sliderBindings: [
+    [$("tolerance"), $("toleranceValue"), (v) => v],
+    [$("alphaThreshold"), $("alphaThresholdValue"), (v) => v],
+    [$("minSize"), $("minSizeValue"), (v) => `${v} px`],
+    [$("padding"), $("paddingValue"), (v) => `${v} px`],
+    [$("builderColumns"), $("builderColumnsValue"), (v) => v],
+    [$("builderGap"), $("builderGapValue"), (v) => `${v} px`],
+    [$("builderPadding"), $("builderPaddingValue"), (v) => `${v} px`],
+  ],
+};
+
+export const splitterCtx = dom.sourceCanvas.getContext("2d", { willReadFrequently: true });
+export const builderCtx = dom.builderCanvas.getContext("2d", { willReadFrequently: true });

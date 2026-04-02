@@ -11,12 +11,18 @@ class Settings(BaseModel):
     default_alpha_threshold: int = 28
     default_min_pixels: int = 180
     default_padding: int = 4
-    cors_origins: list[str] = ["*"]
+    cors_origins: list[str] = [
+        "https://sprite-workshop.com",
+        "https://www.sprite-workshop.com",
+        "https://olo-lyart.vercel.app",
+    ]
 
 def load_settings() -> Settings:
-    raw_origins = os.getenv("CORS_ORIGINS", "*")
-    origins = [item.strip() for item in raw_origins.split(",") if item.strip()]
-    return Settings(cors_origins=origins or ["*"])
+    raw_origins = os.getenv("CORS_ORIGINS", "")
+    if raw_origins.strip():
+        origins = [item.strip() for item in raw_origins.split(",") if item.strip()]
+        return Settings(cors_origins=origins)
+    return Settings()
 
 
 settings = load_settings()
