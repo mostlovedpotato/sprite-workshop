@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sprite Crop Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Sprite Crop Studio</p>
+        <h1>Split messy images into separate sprites or build a sprite sheet from uploaded frames.</h1>
+        <p class="lede">
+          One tool for Gemini-assisted crop detection, review, delete, ZIP download, and sprite-sheet generation.
+        </p>
+      </div>
+      <div class="hero-card">
+        <div class="stat">
+          <span class="stat-label">Workflow One</span>
+          <strong>detect sprites, review them, remove the bad ones, then download a ZIP</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Workflow Two</span>
+          <strong>upload many images and combine them into one sprite sheet PNG</strong>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tab-bar">
+      <button class="tab-button active" data-tab="splitter">Split And Review</button>
+      <button class="tab-button" data-tab="builder">Build Sprite Sheet</button>
+    </nav>
+
+    <section class="tab-panel active" id="splitterPanel">
+      <main class="layout">
+        <section class="panel controls-panel">
+          <div class="section-heading">
+            <h2>1. Choose Image</h2>
+            <p>Upload one image containing multiple similar sprites, frames, or character variations.</p>
+          </div>
+
+          <label class="upload-zone" for="fileInput" id="uploadZone">
+            <input type="file" id="fileInput" accept="image/*">
+            <span class="upload-title">Drop image here or click to browse</span>
+            <span class="upload-subtitle">PNG, JPG, WEBP, and other browser-supported formats</span>
+          </label>
+
+          <div class="section-heading">
+            <h2>2. Detection Mode</h2>
+            <p>Use Gemini when boundaries are unclear. Hybrid runs Gemini first, then falls back to local detection if needed.</p>
+          </div>
+
+          <div class="mode-grid">
+            <label class="mode-card">
+              <input type="radio" name="detectionMode" value="gemini" checked>
+              <span class="mode-title">Gemini</span>
+              <span class="mode-copy">Best for messy generated images and soft visual boundaries.</span>
+            </label>
+            <label class="mode-card">
+              <input type="radio" name="detectionMode" value="hybrid">
+              <span class="mode-title">Hybrid</span>
+              <span class="mode-copy">Try Gemini first, then local detection if Gemini fails or returns nothing.</span>
+            </label>
+            <label class="mode-card">
+              <input type="radio" name="detectionMode" value="local">
+              <span class="mode-title">Local</span>
+              <span class="mode-copy">Fastest and free. Best for transparent or flat-background sprite sheets.</span>
+            </label>
+          </div>
+
+          <div class="section-heading">
+            <h2>3. Gemini Settings</h2>
+            <p>Your API key stays in the browser session only. The image is sent to Google only when Gemini or Hybrid mode runs.</p>
+          </div>
+
+          <div class="control-grid">
+            <label class="control stacked">
+              <span>Gemini API key</span>
+              <input type="password" id="geminiApiKey" placeholder="Paste your Gemini API key">
+            </label>
+
+            <label class="control stacked">
+              <span>Gemini model</span>
+              <input type="text" id="geminiModel" value="gemini-2.5-pro" spellcheck="false">
+            </label>
+          </div>
+
+          <div class="section-heading">
+            <h2>4. Local Detection Settings</h2>
+            <p>These still help in Local mode and act as fallback controls in Hybrid mode.</p>
+          </div>
+
+          <div class="control-grid">
+            <label class="control">
+              <span>Background tolerance</span>
+              <input type="range" id="tolerance" min="0" max="140" value="42">
+              <strong id="toleranceValue">42</strong>
+            </label>
+
+            <label class="control">
+              <span>Alpha cutoff</span>
+              <input type="range" id="alphaThreshold" min="0" max="255" value="28">
+              <strong id="alphaThresholdValue">28</strong>
+            </label>
+
+            <label class="control">
+              <span>Min sprite size</span>
+              <input type="range" id="minSize" min="10" max="5000" value="180">
+              <strong id="minSizeValue">180 px</strong>
+            </label>
+
+            <label class="control">
+              <span>Padding</span>
+              <input type="range" id="padding" min="0" max="32" value="4">
+              <strong id="paddingValue">4 px</strong>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <label class="checkbox">
+              <input type="checkbox" id="useCornerSampling" checked>
+              <span>Sample corners to guess the background color</span>
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" id="transparentOnly">
+              <span>Only use transparency for local detection</span>
+            </label>
+          </div>
+
+          <div class="button-row">
+            <button id="detectButton" class="primary" disabled>Detect Sprites</button>
+            <button id="downloadZipButton" class="secondary" disabled>Download ZIP</button>
+          </div>
+
+          <div class="status" id="statusMessage">Choose an image to begin.</div>
+        </section>
+
+        <section class="panel preview-panel">
+          <div class="section-heading">
+            <h2>Preview</h2>
+            <p>The app outlines each detected sprite before export.</p>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="sourceCanvas"></canvas>
+          </div>
+        </section>
+      </main>
+
+      <section class="panel results-panel">
+        <div class="results-header">
+          <div class="section-heading">
+            <h2>Detected Sprites</h2>
+            <p>Review the crops, remove the bad ones, and then download the remaining sprites as a ZIP.</p>
+          </div>
+          <div class="toolbar">
+            <button id="selectAllSpritesButton" class="secondary" disabled>Select All</button>
+            <button id="keepOnlySelectedButton" class="secondary" disabled>Keep Selected</button>
+            <button id="restoreSpritesButton" class="secondary" disabled>Restore All</button>
+          </div>
+        </div>
+        <div id="resultsSummary" class="results-summary">No sprites detected yet.</div>
+        <div id="resultsGrid" class="results-grid"></div>
+      </section>
+    </section>
+
+    <section class="tab-panel" id="builderPanel">
+      <main class="layout builder-layout">
+        <section class="panel controls-panel">
+          <div class="section-heading">
+            <h2>1. Upload Frames</h2>
+            <p>Add multiple images and combine them into a single sprite sheet.</p>
+          </div>
+
+          <label class="upload-zone" for="builderInput" id="builderUploadZone">
+            <input type="file" id="builderInput" accept="image/*" multiple>
+            <span class="upload-title">Drop multiple images here or click to browse</span>
+            <span class="upload-subtitle">Each uploaded image becomes one sprite cell in the final sheet</span>
+          </label>
+
+          <div class="section-heading">
+            <h2>2. Sheet Settings</h2>
+            <p>The builder uses the largest uploaded image as the cell size so everything fits cleanly.</p>
+          </div>
+
+          <div class="control-grid">
+            <label class="control">
+              <span>Columns</span>
+              <input type="range" id="builderColumns" min="1" max="12" value="4">
+              <strong id="builderColumnsValue">4</strong>
+            </label>
+
+            <label class="control">
+              <span>Gap</span>
+              <input type="range" id="builderGap" min="0" max="32" value="4">
+              <strong id="builderGapValue">4 px</strong>
+            </label>
+
+            <label class="control">
+              <span>Cell padding</span>
+              <input type="range" id="builderPadding" min="0" max="32" value="2">
+              <strong id="builderPaddingValue">2 px</strong>
+            </label>
+          </div>
+
+          <div class="button-row">
+            <button id="buildSheetButton" class="primary" disabled>Build Sprite Sheet</button>
+            <button id="downloadSheetButton" class="secondary" disabled>Download Sheet PNG</button>
+            <button id="downloadSheetJsonButton" class="secondary" disabled>Download Layout JSON</button>
+          </div>
+
+          <div class="status" id="builderStatusMessage">Upload multiple images to begin building a sprite sheet.</div>
+        </section>
+
+        <section class="panel preview-panel">
+          <div class="section-heading">
+            <h2>Sheet Preview</h2>
+            <p>The generated sprite sheet appears here with consistent cell placement.</p>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="builderCanvas"></canvas>
+          </div>
+        </section>
+      </main>
+
+      <section class="panel results-panel">
+        <div class="section-heading">
+          <h2>Uploaded Frames</h2>
+          <p>Remove any frame you do not want included before building the sheet.</p>
+        </div>
+        <div id="builderSummary" class="results-summary">No frames uploaded yet.</div>
+        <div id="builderResultsGrid" class="results-grid"></div>
+      </section>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script async src="https://docs.opencv.org/4.10.0/opencv.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Sprite Workshop",
+  "description": "Split sprites, review crops, zip the results, and build sprite sheets from uploaded images.",
+  "version": "0.1.0",
+  "homepage_url": "https://olo-lyart.vercel.app/",
+  "action": {
+    "default_title": "Sprite Workshop"
+  },
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://olo-lyart.vercel.app/*"
+  ],
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "privacy.html"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "options_page": "privacy.html"
+}

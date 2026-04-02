@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sprite Workshop Privacy Policy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3efe5;
+      --panel: rgba(255, 252, 247, 0.92);
+      --ink: #1d1a16;
+      --muted: #685f56;
+      --line: rgba(61, 47, 36, 0.12);
+      --accent: #d65a31;
+      --shadow: 0 18px 50px rgba(78, 50, 24, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Manrope", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(214, 90, 49, 0.18), transparent 30%),
+        radial-gradient(circle at top right, rgba(83, 127, 97, 0.18), transparent 26%),
+        linear-gradient(180deg, #fbf7ef 0%, var(--bg) 55%, #efe4d2 100%);
+    }
+
+    main {
+      width: min(860px, calc(100% - 32px));
+      margin: 32px auto;
+      padding: 28px;
+      border-radius: 24px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    h1, h2 {
+      font-family: "Fraunces", Georgia, serif;
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: clamp(2rem, 4vw, 3rem);
+    }
+
+    h2 {
+      margin-top: 28px;
+      margin-bottom: 10px;
+      font-size: 1.35rem;
+    }
+
+    p, li {
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    a {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Sprite Workshop</p>
+    <h1>Privacy Policy</h1>
+    <p>Last updated: April 2, 2026</p>
+
+    <h2>Overview</h2>
+    <p>Sprite Workshop helps users split uploaded images into separate sprites, review and remove crops, download ZIP files, and build sprite sheets from multiple uploaded images.</p>
+
+    <h2>Images and user input</h2>
+    <p>Users choose which images to upload. Sprite Workshop processes those images to generate cropped sprites, ZIP downloads, sprite sheets, and layout JSON.</p>
+
+    <h2>Gemini mode</h2>
+    <p>If a user chooses Gemini mode, the selected image and the user-provided Gemini API key are used to make a request to Google&apos;s Gemini Developer API. Sprite Workshop does not hardcode a shared Gemini key in the current version.</p>
+
+    <h2>Data collection</h2>
+    <p>Sprite Workshop does not sell personal data. The current version is designed as a lightweight tool for user-directed image processing workflows.</p>
+
+    <h2>Downloads</h2>
+    <p>Users may download generated PNG, ZIP, and JSON files directly from the app.</p>
+
+    <h2>Chrome extension note</h2>
+    <p>The current Chrome extension is a wrapper around the hosted Sprite Workshop web app. The hosted app and extension follow the same basic behavior described in this policy.</p>
+
+    <h2>Contact</h2>
+    <p>For support or updates, use the main project website associated with Sprite Workshop.</p>
+  </main>
+</body>
+</html>
